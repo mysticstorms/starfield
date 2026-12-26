@@ -1,0 +1,292 @@
+<div class="sf app"><div class="shell">
+<div class="backdrop" aria-hidden="true"></div>
+
+<main class="main" ref="{{ mainRef }}">
+<div class="sky {{ skyName }}" aria-hidden="true"><i class="glint" style="left: 47%; top: 70px"></i><i class="glint" style="left: 92%; top: 210px; animation-delay: 1.7s"></i><i class="glint" style="left: 8%; top: 300px; animation-delay: 3s; scale: .7"></i></div>
+
+<if value="{{ is.home }}">
+<div class="page"><div class="home">
+<header class="hero">
+<div class="hero-copy">
+<h1>{{ todayLabel }}</h1>
+<p>{{ todayLine }}</p>
+<button type="button" class="small muted sync" onClick="{{ go.sync }}"><i class="{{ syncDot }}" aria-hidden="true"></i><span role="status">{{ syncText }}</span></button>
+<for list="{{ heroClasses }}" as="c">
+<button type="button" class="next-class" onClick="{{ c.open }}">
+<span class="pal" style="background-image: {{ c.pic }}" aria-hidden="true"></span>
+<span><span class="row-title">{{ c.title }}</span><br><span class="small muted">{{ c.when }}</span></span>
+</button>
+</for>
+</div>
+<div class="term-sky">
+<span class="gazer" style="background-image: {{ art.gazer }}" aria-hidden="true"></span>
+<div><svg class="constellation" viewBox="0 0 440 150" role="img" aria-label="{{ termSky.label }}"><path class="link" d="{{ termSky.link }}"></path><path class="unlit" d="{{ termSky.unlit }}"></path><path class="lit" d="{{ termSky.lit }}"></path></svg>
+<p class="small muted">{{ termSky.label }}</p></div>
+</div>
+</header>
+
+<section class="panel">
+<div class="section-head"><h2>Due soon</h2><button type="button" class="btn slim" onClick="{{ addAssignment }}">Add assignment</button></div>
+<if value="{{ noDueSoon }}"><div class="nap"><span class="pal" style="background-image: {{ art.snooze }}" aria-hidden="true"></span><p>Nothing due. Add an assignment when your professor posts one.</p></div></if>
+<div>
+<for list="{{ dueSoon }}" as="a">
+<div class="row {{ a.tone }}">
+<button type="button" class="star-check" aria-pressed="{{ a.pressed }}" aria-label="{{ a.checkLabel }}" onClick="{{ a.toggle }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q12 12 23 12Q12 12 12 23Q12 12 1 12Q12 12 12 1Z"></path></svg></button>
+<button type="button" class="row-main" onClick="{{ a.open }}"><span class="row-title">{{ a.name }}</span><span class="small muted">{{ a.sub }}</span></button>
+<span class="row-side {{ a.lateClass }}">{{ a.dueShort }}</span>
+</div>
+</for>
+</div>
+</section>
+
+<section class="tt-wrap">
+<div class="section-head"><h2>Timetable</h2><button type="button" class="btn quiet slim" onClick="{{ go.calendar }}">Open calendar</button></div>
+<div class="timetable">
+<div class="tt-days"><for list="{{ tt.days }}" as="d"><div class="{{ d.cls }}">{{ d.label }}</div></for></div>
+<div class="tt-body" style="height: {{ tt.height }}">
+<div class="tt-hours"><for list="{{ tt.hours }}" as="h"><span class="tt-hour" style="top: {{ h.top }}">{{ h.label }}</span></for></div>
+<for list="{{ tt.days }}" as="d">
+<div class="tt-day">
+<for list="{{ tt.hours }}" as="h"><div class="tt-line" style="top: {{ h.top }}"></div></for>
+<for list="{{ d.blocks }}" as="b"><button type="button" class="class-block {{ b.tone }}" style="top: {{ b.top }}; height: {{ b.height }}" onClick="{{ b.open }}"><strong>{{ b.short }}</strong><span>{{ b.time }}</span><span>{{ b.room }}</span></button></for>
+</div>
+</for>
+</div>
+<if value="{{ tt.hasAny }}">
+<div class="tt-any"><span class="small muted">Any time</span><for list="{{ tt.any }}" as="c"><button type="button" class="pill {{ c.tone }}" onClick="{{ c.open }}">{{ c.short }}</button></for></div>
+</if>
+</div>
+</section>
+
+<section class="panel">
+<div class="section-head"><h2>College dates</h2></div>
+<div><for list="{{ collegeSoon }}" as="d"><div class="row"><span class="row-title" style="flex: 1 1 auto">{{ d.name }}</span><span class="row-side muted">{{ d.when }}</span></div></for></div>
+</section>
+<div class="cloud-foot page-foot" aria-hidden="true"><span class="foot-cat" style="background-image: {{ art.biscuit }}" aria-hidden="true"></span></div>
+</div></div>
+</if>
+
+<if value="{{ is.courses }}">
+<div class="page">
+<header class="page-head"><h1>Courses</h1><button type="button" class="btn quiet" onClick="{{ go.edit }}">Edit courses</button></header>
+<if value="{{ noCourses }}"><div class="nap"><span class="pal" style="background-image: {{ art.scout }}" aria-hidden="true"></span><p>No courses yet. Open Edit courses to add your first one.</p></div></if>
+<div class="course-grid">
+<for list="{{ courses }}" as="c">
+<button type="button" class="course-card {{ c.tone }}" onClick="{{ c.open }}">
+<span class="pal" style="background-image: {{ c.pic }}" aria-hidden="true"></span>
+<span><span class="row-title">{{ c.title }}</span><br><span class="small muted">{{ c.when }}</span><br><span class="small muted">{{ c.progress }}</span></span>
+<svg class="constellation" viewBox="0 0 320 70" aria-hidden="true"><path class="link" d="{{ c.sky.link }}"></path><path class="unlit" d="{{ c.sky.unlit }}"></path><path class="lit" d="{{ c.sky.lit }}"></path></svg>
+</button>
+</for>
+</div>
+</div>
+</if>
+
+<if value="{{ is.course }}">
+<div class="page {{ course.tone }}">
+<button type="button" class="back" onClick="{{ back }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4l-6 6 6 6"></path></svg>Back</button>
+<header class="course-top"><span class="pal" style="background-image: {{ course.pic }}" aria-hidden="true"></span><div><h1>{{ course.title }}</h1><p class="muted">{{ course.codeLine }}</p></div></header>
+<div class="two-col">
+<div class="stack">
+<section class="panel">
+<div class="section-head"><h2>Upcoming assignments</h2><button type="button" class="btn slim" onClick="{{ addAssignment }}">Add</button></div>
+<if value="{{ course.none }}"><div class="nap"><span class="pal" style="background-image: {{ course.pic }}" aria-hidden="true"></span><p>Nothing left to do here.</p></div></if>
+<div><for list="{{ course.todo }}" as="a">
+<div class="row {{ a.tone }}">
+<button type="button" class="star-check" aria-pressed="{{ a.pressed }}" aria-label="{{ a.checkLabel }}" onClick="{{ a.toggle }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q12 12 23 12Q12 12 12 23Q12 12 1 12Q12 12 12 1Z"></path></svg></button>
+<button type="button" class="row-main" onClick="{{ a.open }}"><span class="row-title">{{ a.name }}</span><span class="small muted">{{ a.note }}</span></button>
+<span class="row-side {{ a.lateClass }}">{{ a.dueShort }}</span>
+</div></for></div>
+</section>
+<if value="{{ course.hasDone }}">
+<section class="panel"><h2>Completed</h2><div><for list="{{ course.finished }}" as="a">
+<div class="row {{ a.tone }}">
+<button type="button" class="star-check" aria-pressed="{{ a.pressed }}" aria-label="{{ a.checkLabel }}" onClick="{{ a.toggle }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q12 12 23 12Q12 12 12 23Q12 12 1 12Q12 12 12 1Z"></path></svg></button>
+<button type="button" class="row-main" onClick="{{ a.open }}"><span class="row-title">{{ a.name }}</span></button>
+</div></for></div></section>
+</if>
+</div>
+<div class="stack">
+<section class="panel"><div class="section-head"><h2>Details</h2><button type="button" class="btn quiet slim" onClick="{{ course.edit }}">Edit course</button></div><p>{{ course.prof }}</p><p>{{ course.when }}</p><p>{{ course.where }}</p></section>
+<section class="panel"><h2>How it's graded</h2><div><for list="{{ course.grades }}" as="g"><div class="row"><span style="flex: 1 1 auto">{{ g.name }}</span><span class="row-side">{{ g.pct }}%</span></div></for></div></section>
+<if value="{{ course.late }}"><section class="panel"><h2 style="margin-bottom: 8px">If it's late</h2><p>Within 24 hours, it's marked out of 80%. After that, it's a zero. To ask for an extension, contact your professor before it's due, ideally 48 hours ahead.</p></section></if>
+</div>
+</div>
+</div>
+</if>
+
+<if value="{{ is.assignment }}">
+<div class="page {{ asg.tone }}">
+<button type="button" class="back" onClick="{{ back }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4l-6 6 6 6"></path></svg>Back</button>
+<header class="course-top"><span class="pal" style="background-image: {{ asg.pic }}" aria-hidden="true"></span><div><h1>{{ asg.courseTitle }}</h1><h2 style="margin-top: 6px">{{ asg.name }}</h2></div></header>
+<div class="two-col">
+<div class="stack">
+<section class="panel"><div class="section-head"><h2>Instructions</h2><button type="button" class="btn quiet slim" onClick="{{ asg.edit }}">Edit</button></div><p class="prose {{ asg.instrClass }}">{{ asg.instrText }}</p></section>
+<section class="panel"><h2 style="margin-bottom: 8px">Rubric</h2><p class="prose {{ asg.rubricClass }}">{{ asg.rubricText }}</p></section>
+</div>
+<div class="stack">
+<section class="panel"><h2 style="margin-bottom: 4px">Due {{ asg.dueLong }}</h2><p class="{{ asg.lateClass }}">{{ asg.countdown }}</p><p class="small muted">{{ asg.sampleNote }}</p></section>
+<button type="button" class="done-toggle" aria-pressed="{{ asg.pressed }}" onClick="{{ asg.toggle }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q12 12 23 12Q12 12 12 23Q12 12 1 12Q12 12 12 1Z"></path></svg><span>{{ asg.doneLabel }}</span></button>
+</div>
+</div>
+</div>
+</if>
+
+<if value="{{ is.form }}">
+<div class="page">
+<button type="button" class="back" onClick="{{ back }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4l-6 6 6 6"></path></svg>Back</button>
+<h1>{{ af.heading }}</h1>
+<div class="panel form" style="max-width: 760px">
+<div class="fields">
+<label class="field span-2">Assignment name<input class="input" type="text" value="{{ af.name }}" onChange="{{ af.setName }}"></label>
+<label class="field">Course<select class="input" value="{{ af.course }}" onChange="{{ af.setCourse }}"><for list="{{ courses }}" as="c"><option value="{{ c.id }}">{{ c.title }}</option></for></select></label>
+<label class="field">Due date<input class="input" type="date" value="{{ af.due }}" onChange="{{ af.setDue }}"></label>
+<label class="field span-2">Instructions<textarea class="input" rows="4" value="{{ af.instructions }}" onChange="{{ af.setInstructions }}"></textarea></label>
+<label class="field span-2">Rubric<textarea class="input" rows="4" value="{{ af.rubric }}" onChange="{{ af.setRubric }}"></textarea></label>
+</div>
+<if value="{{ af.error }}"><p class="error" role="alert">Add a name and a due date to save.</p></if>
+<div class="head-actions"><button type="button" class="btn" onClick="{{ af.save }}">Save assignment</button><if value="{{ af.isEdit }}"><button type="button" class="btn danger" onClick="{{ af.remove }}">{{ af.removeLabel }}</button></if></div>
+</div>
+</div>
+</if>
+
+<if value="{{ is.week }}">
+<div class="page">
+<header class="page-head"><h1>Weekly plan</h1><div class="segmented" role="group" aria-label="View"><button type="button" aria-pressed="{{ wk.oneOn }}" onClick="{{ wk.showOne }}">One week</button><button type="button" aria-pressed="{{ wk.allOn }}" onClick="{{ wk.showAll }}">Whole term</button></div></header>
+<if value="{{ wk.one }}">
+<div class="stack">
+<div class="weeks" role="group" aria-label="Choose a week"><for list="{{ wk.list }}" as="w"><button type="button" class="week-btn" aria-pressed="{{ w.on }}" aria-label="{{ w.aria }}" onClick="{{ w.pick }}">{{ w.label }}<small>{{ w.start }}</small></button></for></div>
+<div class="week-title"><button type="button" class="icon-btn" aria-label="Previous week" onClick="{{ wk.prev }}"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4l-6 6 6 6"></path></svg></button><div style="text-align: center"><h2>{{ wk.title }}</h2><p class="muted">{{ wk.range }}</p></div><button type="button" class="icon-btn" aria-label="Next week" onClick="{{ wk.next }}"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"></path></svg></button></div>
+<if value="{{ wk.hasDates }}"><div class="notice"><for list="{{ wk.dates }}" as="d"><p><strong>{{ d.when }}</strong>, {{ d.name }}</p></for></div></if>
+<div class="plan-grid">
+<for list="{{ wk.plans }}" as="p">
+<section class="panel {{ p.tone }}">
+<div class="plan-head"><span class="pal" style="background-image: {{ p.pic }}" aria-hidden="true"></span><div><h3>{{ p.short }}</h3><p class="small muted">{{ p.when }}</p></div></div>
+<label class="field">Class plan<textarea class="input" rows="2" value="{{ p.topic }}" onChange="{{ p.setTopic }}"></textarea></label>
+<div>
+<for list="{{ p.due }}" as="a"><div class="row"><button type="button" class="star-check" aria-pressed="{{ a.pressed }}" aria-label="{{ a.checkLabel }}" onClick="{{ a.toggle }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q12 12 23 12Q12 12 12 23Q12 12 1 12Q12 12 12 1Z"></path></svg></button><button type="button" class="row-main" onClick="{{ a.open }}"><span class="row-title">{{ a.name }}</span><span class="small muted">Due {{ a.dueShort }}</span></button></div></for>
+<for list="{{ p.items }}" as="t"><div class="row"><button type="button" class="star-check" aria-pressed="{{ t.pressed }}" aria-label="{{ t.checkLabel }}" onClick="{{ t.toggle }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q12 12 23 12Q12 12 12 23Q12 12 1 12Q12 12 12 1Z"></path></svg></button><span class="{{ t.cls }}" style="flex: 1 1 auto; min-width: 0">{{ t.text }}</span><button type="button" class="icon-btn" aria-label="{{ t.removeLabel }}" onClick="{{ t.remove }}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg></button></div></for>
+</div>
+<form class="plan-add" onSubmit="{{ p.add }}"><input class="input" type="text" aria-label="{{ p.addLabel }}" placeholder="Add something to do" value="{{ p.draft }}" onChange="{{ p.setDraft }}"><button type="submit" class="btn quiet">Add</button></form>
+</section>
+</for>
+</div>
+</div>
+</if>
+<if value="{{ wk.all }}">
+<section class="panel"><for list="{{ wk.term }}" as="w">
+<div class="term-week"><button type="button" class="row-main" onClick="{{ w.open }}"><span class="row-title">{{ w.title }}</span><span class="small muted">{{ w.range }}</span></button>
+<div class="term-items"><if value="{{ w.empty }}"><span class="term-item muted">Nothing planned yet</span></if><for list="{{ w.items }}" as="i"><div class="term-item {{ i.tone }}"><span class="dot" aria-hidden="true"></span><span class="{{ i.cls }}">{{ i.text }}</span></div></for></div></div>
+</for></section>
+</if>
+</div>
+</if>
+
+<if value="{{ is.calendar }}">
+<div class="page">
+<header class="page-head"><h1>Calendar</h1><button type="button" class="btn quiet" onClick="{{ addAssignment }}">Add assignment</button></header>
+<div class="two-col cal-wrap">
+<div class="cal">
+<div class="cal-head"><button type="button" class="icon-btn" aria-label="Previous month" onClick="{{ cal.prev }}"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4l-6 6 6 6"></path></svg></button><h2>{{ cal.label }}</h2><button type="button" class="icon-btn" aria-label="Next month" onClick="{{ cal.next }}"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"></path></svg></button></div>
+<div class="cal-grid"><for list="{{ cal.dow }}" as="d"><div class="cal-dow">{{ d.label }}</div></for></div>
+<div class="cal-grid">
+<for list="{{ cal.blanks }}" as="b"><div class="cal-blank"></div></for>
+<for list="{{ cal.days }}" as="d"><button type="button" class="cal-day {{ d.cls }}" aria-pressed="{{ d.on }}" aria-label="{{ d.aria }}" onClick="{{ d.pick }}"><span>{{ d.num }}</span><span class="marks"><for list="{{ d.marks }}" as="m"><span class="mark {{ m.cls }}">{{ m.text }}</span></for></span></button></for>
+</div>
+<div class="legend"><span><i class="mark"></i>Class</span><span><i class="mark due"></i>Due</span><span><i class="mark college" style="background: var(--starlight)"></i>College date</span></div>
+</div>
+<section class="panel"><h2 style="margin-bottom: 6px">{{ cal.dayLabel }}</h2>
+<if value="{{ cal.empty }}"><div class="nap"><span class="pal" style="background-image: {{ art.luna }}" aria-hidden="true"></span><p>Nothing on this day.</p></div></if>
+<div><for list="{{ cal.notes }}" as="n"><div class="row"><span class="row-title">{{ n.name }}</span></div></for>
+<for list="{{ cal.items }}" as="i"><div class="row"><span class="face" style="background-image: {{ i.face }}" aria-hidden="true"></span><button type="button" class="row-main" onClick="{{ i.open }}"><span class="row-title">{{ i.title }}</span><span class="small muted">{{ i.sub }}</span></button></div></for></div>
+</section>
+</div>
+</div>
+</if>
+
+<if value="{{ is.edit }}">
+<div class="page">
+<button type="button" class="back" onClick="{{ ed.back }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4l-6 6 6 6"></path></svg>Back</button>
+<header class="page-head"><h1>{{ ed.heading }}</h1></header>
+<div class="two-col manage" data-editing="{{ ed.editing }}">
+<section class="panel manage-list">
+<div><for list="{{ courses }}" as="c"><button type="button" class="row manage-row" aria-pressed="{{ c.editing }}" onClick="{{ c.edit }}"><span class="face" style="background-image: {{ c.face }}" aria-hidden="true"></span><span class="row-title" style="flex: 1 1 auto">{{ c.title }}</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"></path></svg></button></for></div>
+<div class="head-actions" style="margin-top: 14px"><button type="button" class="btn" onClick="{{ ed.addCourse }}">Add course</button><if value="{{ ed.hasSamples }}"><button type="button" class="btn quiet" onClick="{{ ed.clearSamples }}">Delete sample work</button></if></div>
+</section>
+<if value="{{ ed.idle }}"><p class="panel manage-form has-hint muted">Choose a course to change it.</p></if>
+<if value="{{ ed.open }}">
+<div class="panel form manage-form">
+<div class="fields">
+<label class="field span-2">Course name<input class="input" type="text" value="{{ ed.title }}" onChange="{{ ed.set.title }}"></label>
+<label class="field">Short name for the timetable<input class="input" type="text" maxlength="12" value="{{ ed.short }}" onChange="{{ ed.set.short }}"></label>
+<label class="field">Professor<input class="input" type="text" value="{{ ed.prof }}" onChange="{{ ed.set.prof }}"></label>
+<label class="field">Course code<input class="input" type="text" value="{{ ed.code }}" onChange="{{ ed.set.code }}"></label>
+<label class="field">Where<input class="input" type="text" value="{{ ed.where }}" onChange="{{ ed.set.where }}"></label>
+</div>
+<div class="field" role="group" aria-label="Companion"><span>Companion</span><div class="pal-pick"><for list="{{ ed.pals }}" as="p"><button type="button" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}"><span class="face" style="background-image: {{ p.face }}" aria-hidden="true"></span><span class="pal-name">{{ p.name }}</span></button></for></div></div>
+<div class="field" role="group" aria-label="Colour"><span>Colour</span><div class="tone-pick"><for list="{{ ed.tones }}" as="t"><button type="button" class="{{ t.id }}" aria-pressed="{{ t.on }}" aria-label="{{ t.name }}" onClick="{{ t.pick }}"><i></i></button></for></div></div>
+<section><div class="section-head"><h2>Class times</h2><button type="button" class="btn quiet slim" onClick="{{ ed.addSlot }}">Add time</button></div>
+<if value="{{ ed.noSlots }}"><p class="muted">No set class time.</p></if>
+<for list="{{ ed.slots }}" as="s"><div class="slot">
+<label class="field">Day<select class="input" value="{{ s.day }}" onChange="{{ s.setDay }}"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></label>
+<label class="field">Room<input class="input" type="text" value="{{ s.room }}" onChange="{{ s.setRoom }}"></label>
+<label class="field">Starts<input class="input" type="time" value="{{ s.from }}" onChange="{{ s.setFrom }}"></label>
+<label class="field">Ends<input class="input" type="time" value="{{ s.to }}" onChange="{{ s.setTo }}"></label>
+<button type="button" class="btn quiet slim" onClick="{{ s.remove }}">Remove</button>
+</div></for></section>
+<section><div class="section-head"><h2>Grading</h2><button type="button" class="btn quiet slim" onClick="{{ ed.addGrade }}">Add line</button></div>
+<for list="{{ ed.grades }}" as="g"><div class="grade-line"><input class="input" type="text" aria-label="What's graded" value="{{ g.name }}" onChange="{{ g.setName }}"><input class="input" type="number" min="0" max="100" aria-label="Percent" value="{{ g.pct }}" onChange="{{ g.setPct }}"><button type="button" class="icon-btn" aria-label="Remove line" onClick="{{ g.remove }}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg></button></div></for>
+<p class="{{ ed.totalClass }}">{{ ed.total }}</p></section>
+<if value="{{ ed.hasError }}"><p class="error" role="alert">{{ ed.error }}</p></if>
+<div class="head-actions"><button type="button" class="btn" onClick="{{ ed.save }}">Save course</button><button type="button" class="btn quiet" onClick="{{ ed.cancel }}">Cancel</button><if value="{{ ed.canDelete }}"><button type="button" class="btn danger" onClick="{{ ed.remove }}">{{ ed.removeLabel }}</button></if></div>
+</div>
+</if>
+</div>
+</div>
+</if>
+
+<if value="{{ is.sync }}">
+<div class="page">
+<button type="button" class="back" onClick="{{ back }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4l-6 6 6 6"></path></svg>Back</button>
+<header class="page-head"><h1>Sync</h1></header>
+<div class="two-col">
+<section class="panel form">
+<p class="sync" role="status"><i class="{{ syncDot }}" aria-hidden="true"></i>{{ syncText }}</p>
+<if value="{{ sy.on }}">
+<p class="muted">Saving to {{ sy.repo }}</p>
+<if value="{{ sy.hasTrouble }}"><p class="error" role="alert">{{ sy.trouble }}</p></if>
+<div class="head-actions"><button type="button" class="btn" onClick="{{ sy.now }}">Sync now</button><button type="button" class="btn quiet" onClick="{{ sy.disconnect }}">Disconnect this device</button></div>
+</if>
+<if value="{{ sy.off }}"><p class="muted">Connect this device to your private repository, and your planner stays the same everywhere.</p></if>
+<form class="form" onSubmit="{{ sy.connect }}">
+<if value="{{ sy.off }}"><label class="field">Private repository<input class="input" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="your-name/starfield-data" value="{{ sy.repo }}" onChange="{{ sy.setRepo }}"></label></if>
+<label class="field">Key for this device<input class="input" type="password" autocomplete="off" value="{{ sy.key }}" onChange="{{ sy.setKey }}"></label>
+<if value="{{ sy.hasError }}"><p class="error" role="alert">{{ sy.error }}</p></if>
+<div class="head-actions"><button type="submit" class="{{ sy.connectClass }}">{{ sy.connectLabel }}</button></div>
+</form>
+</section>
+<section class="panel"><h2>Get a key</h2>
+<ol class="steps">
+<li><a class="link" href="{{ sy.keyPage }}" target="_blank" rel="noopener">Open the key page on GitHub</a>. Most of it is filled in for you.</li>
+<li>Under Repository access, choose Only select repositories, then pick your private one.</li>
+<li>Check that Contents says Read and write. Generate the key, copy it and paste it here.</li>
+</ol>
+<p class="small muted">Treat the key like a password. Make one for each device, so you can cancel just one if you lose it.</p>
+</section>
+</div>
+</div>
+</if>
+</main>
+
+<nav class="nav" aria-label="Main">
+<div class="brand" aria-hidden="true"></div>
+<button type="button" class="nav-item" aria-current="{{ cur.calendar }}" onClick="{{ go.calendar }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 6h15v14h-15zM4.500 10.500h15M8.500 3.500V7M15.500 3.500V7"></path><path d="M12 12.5Q12 15.3 14.8 15.3Q12 15.3 12 18.1Q12 15.3 9.2 15.3Q12 15.3 12 12.5Z" fill="currentColor" stroke="none"></path></svg><span>Calendar</span></button>
+<button type="button" class="nav-item home-item" aria-current="{{ cur.home }}" onClick="{{ go.home }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 11.500 12 4l8.500 7.500M6 9.500V20h12V9.500"></path><path d="M12 11.3Q12 14.5 15.2 14.5Q12 14.5 12 17.7Q12 14.5 8.8 14.5Q12 14.5 12 11.3Z" fill="currentColor" stroke="none"></path></svg><span>Home</span></button>
+<button type="button" class="nav-item" aria-current="{{ cur.week }}" onClick="{{ go.week }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.500 1.500L8 5M4 12.500 5.500 14 8 11.500M12 6.500h8M12 13h8M12 19.500h8"></path><path d="M6 16.5Q6 19.3 8.8 19.3Q6 19.3 6 22.1Q6 19.3 3.2 19.3Q6 19.3 6 16.5Z" fill="currentColor" stroke="none"></path></svg><span>Weekly plan</span></button>
+<button type="button" class="nav-item" aria-current="{{ cur.courses }}" onClick="{{ go.courses }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500c2.800-.8 5.600-.4 8 1.300 2.400-1.700 5.200-2.100 8-1.300v13c-2.800-.8-5.600-.4-8 1.300-2.400-1.700-5.200-2.100-8-1.300zM12 6.800v13"></path><path d="M16 9.1Q16 11.5 18.4 11.5Q16 11.5 16 13.9Q16 11.5 13.6 11.5Q16 11.5 16 9.1Z" fill="currentColor" stroke="none"></path></svg><span>Courses</span></button>
+<div class="nav-courses"><for list="{{ courses }}" as="c"><button type="button" class="nav-course" onClick="{{ c.open }}"><span class="face" style="background-image: {{ c.face }}" aria-hidden="true"></span><span>{{ c.short }}</span></button></for></div>
+<div class="cloud-foot nav-foot" aria-hidden="true"><span class="foot-cat" style="background-image: {{ art.nimbus }}" aria-hidden="true"></span></div>
+</nav>
+</div>
+<if value="{{ hasToast }}"><div class="toast {{ toastClass }}" role="status"><if value="{{ cheer }}"><span class="catch" style="background-image: {{ cheerPic }}" aria-hidden="true"></span></if><span>{{ toast }}</span></div></if>
+</div>
